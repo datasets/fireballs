@@ -1,7 +1,7 @@
 {
   "name": "fireballs",
   "title": "Fireballs: Bright Meteors and Small Asteroid Impacts since 1988",
-  "description": "A single airburst over Chelyabinsk, Russia, on 15 February 2013 released about 440 kilotons of energy, more than a third of the estimated impact energy of all 1,074 fireballs in the US government record from 1988 to October 2026. The median fireball releases about 0.2 kilotons, and about 33 a year are reported. Every fireball in NASA JPL's Center for Near Earth Object Studies list: date and time, location, altitude, speed, radiated energy and estimated impact energy. Checked weekly.",
+  "description": "A single airburst over Chelyabinsk, Russia, on 15 February 2013 released about 440 kilotons of energy, more than a third of the estimated impact energy of all 1,074 fireballs in the US government record from 1988 to October 2026. The median fireball releases about 0.2 kilotons, and about 33 a year are reported. Every fireball in NASA JPL's Center for Near Earth Object Studies list: date and time, location, altitude, speed, radiated energy and estimated impact energy. Updated weekly.",
   "version": "2026.12.0",
   "status": "monitored",
   "keywords": [

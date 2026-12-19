@@ -18,4 +18,4 @@ NASA JPL Center for Near Earth Object Studies (CNEOS), [Fireball and Bolide Data
 
 ## Upkeep
 
-Checked weekly. A GitHub Actions job fetches the full list from the API every Monday, rebuilds the file with `python3 scripts/build.py`, runs a data check (no empty files, large loss of rows or changed headers) and commits to the main branch if it passes.
+Updated weekly. A GitHub Actions job fetches the full list from the API every Monday, rebuilds the file with `python3 scripts/build.py`, runs a data check (no empty files, large loss of rows or changed headers) and commits to the main branch if it passes.
