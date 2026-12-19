@@ -117,7 +117,18 @@
           "type": "log",
           "grid": true,
           "label": "Impact energy (kilotons of TNT, log scale)",
-          "tickFormat": ",~g"
+          "tickFormat": ",~g",
+          "domain": [
+            0.05,
+            1000
+          ],
+          "ticks": [
+            0.1,
+            1,
+            10,
+            100,
+            1000
+          ]
         },
         "marks": [
           {
@@ -128,6 +139,19 @@
             "fill": "#4f46e5",
             "fillOpacity": 0.5,
             "tip": true
+          },
+          {
+            "type": "dot",
+            "staticData": [
+              {
+                "x": "2013-02-15T03:20:26Z",
+                "y": 441
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "r": 5,
+            "fill": "#dc2626"
           },
           {
             "type": "text",
@@ -157,9 +181,9 @@
             "x": "x",
             "y": "y",
             "text": "label",
-            "textAnchor": "start",
-            "dx": 6,
-            "dy": -8,
+            "textAnchor": "end",
+            "dx": -8,
+            "dy": 0,
             "fill": "#111827"
           }
         ]
