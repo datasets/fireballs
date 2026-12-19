@@ -129,8 +129,8 @@
             "x": "datetime",
             "y": "impact_energy_kt",
             "r": 2.5,
-            "fill": "#4f46e5",
-            "fillOpacity": 0.5,
+            "fill": "#111827",
+            "fillOpacity": 0.35,
             "tip": true
           },
           {
@@ -144,7 +144,7 @@
             "x": "x",
             "y": "y",
             "r": 5,
-            "fill": "#dc2626"
+            "fill": "#111827"
           },
           {
             "type": "text",
