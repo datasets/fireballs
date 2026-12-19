@@ -1,0 +1,169 @@
+{
+  "name": "fireballs",
+  "title": "Fireballs: Bright Meteors and Small Asteroid Impacts since 1988",
+  "description": "A single airburst over Chelyabinsk, Russia, on 15 February 2013 released about 440 kilotons of energy, more than a third of the estimated impact energy of all 1,074 fireballs in the US government record from 1988 to October 2026. The median fireball releases about 0.2 kilotons, and about 33 a year are reported. Every fireball in NASA JPL's Center for Near Earth Object Studies list: date and time, location, altitude, speed, radiated energy and estimated impact energy. Checked weekly.",
+  "version": "2026.12.0",
+  "status": "monitored",
+  "keywords": [
+    "fireballs",
+    "bolides",
+    "meteors",
+    "asteroid impacts",
+    "Chelyabinsk meteor",
+    "airburst",
+    "near-Earth objects",
+    "NASA CNEOS",
+    "meteor energy",
+    "small asteroids hitting Earth",
+    "fireball map",
+    "planetary defense"
+  ],
+  "licenses": [
+    {
+      "name": "other-pd",
+      "title": "Public-domain NASA/JPL data; source acknowledgement requested (NASA/JPL CNEOS Fireball and Bolide Data).",
+      "path": "https://ssd.jpl.nasa.gov/faq.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NASA JPL Center for Near Earth Object Studies (CNEOS), Fireball and Bolide Data, via the Fireball Data API",
+      "path": "https://cneos.jpl.nasa.gov/fireballs/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "fireballs": {
+          "key": "datetime",
+          "dateField": "datetime",
+          "minRows": 1000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "fireballs",
+      "path": "data/fireballs.csv",
+      "title": "Fireballs reported by US government sensors, 1988 to date",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "datetime",
+            "type": "datetime",
+            "description": "Time of peak brightness (UTC)."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of peak brightness in degrees, negative south of the equator; blank where not reported."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude of peak brightness in degrees, negative west of Greenwich; blank where not reported."
+          },
+          {
+            "name": "altitude_km",
+            "type": "number",
+            "description": "Altitude of peak brightness above the reference geoid, in kilometres; blank where not reported."
+          },
+          {
+            "name": "velocity_km_s",
+            "type": "number",
+            "description": "Speed at peak brightness, in kilometres per second; blank where not reported."
+          },
+          {
+            "name": "radiated_energy_e10j",
+            "type": "number",
+            "description": "Total energy radiated as light, in units of 10 billion joules (10^10 J)."
+          },
+          {
+            "name": "impact_energy_kt",
+            "type": "number",
+            "description": "Estimated total impact energy in kilotons of TNT, calculated by CNEOS from the radiated energy."
+          }
+        ],
+        "primaryKey": [
+          "datetime"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "impact-energy",
+      "title": "One airburst, over Chelyabinsk in 2013, released more than a third of the energy of all fireballs recorded since 1988",
+      "description": "Estimated impact energy of each fireball reported by US government sensors since 1988, in kilotons of TNT (log scale). NASA JPL CNEOS.",
+      "resourceName": "fireballs",
+      "specType": "plot",
+      "spec": {
+        "dateFields": [
+          "datetime"
+        ],
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "type": "log",
+          "grid": true,
+          "label": "Impact energy (kilotons of TNT, log scale)",
+          "tickFormat": ",~g"
+        },
+        "marks": [
+          {
+            "type": "dot",
+            "x": "datetime",
+            "y": "impact_energy_kt",
+            "r": 2.5,
+            "fill": "#4f46e5",
+            "fillOpacity": 0.5,
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "2013-02-15",
+                "y": 441,
+                "label": "Chelyabinsk, 2013: 441 kt"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "textAnchor": "end",
+            "dx": -8,
+            "fill": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "2018-12-18",
+                "y": 49,
+                "label": "Bering Sea, 2018: 49 kt"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "textAnchor": "start",
+            "dx": 6,
+            "dy": -8,
+            "fill": "#111827"
+          }
+        ]
+      }
+    }
+  ]
+}
